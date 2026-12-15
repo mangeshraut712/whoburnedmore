@@ -994,9 +994,9 @@ export type ProgressFn = (done: number, total: number, label: string) => void;
  * Total number of collection stages: the ccusage sources, plus the fixed extra
  * ticking tasks — sessions, blocks, cursor, attribution (4), the native
  * non-ccusage readers cline, roo, continue, devin (VSCODE_AGENTS.length + 2),
- * the tokscale pass (1), and modern Amp CLI/Orbs (1).
+ * the tokscale pass (1), modern Amp CLI/Orbs (1), and Capy (1).
  */
-export const COLLECT_STAGES = SOURCES.length + 4 + VSCODE_AGENTS.length + 2 + 1 + 1;
+export const COLLECT_STAGES = SOURCES.length + 4 + VSCODE_AGENTS.length + 2 + 1 + 1 + 1;
 
 /**
  * Modern Amp stores both local threads and cloud Orbs server-side (`amp usage`),

@@ -19,7 +19,7 @@ vi.mock("../src/continue.js", async (importOriginal) => ({
   }),
 }));
 
-const { collectAll } = await import("../src/collect.js");
+const { collectAll, COLLECT_STAGES } = await import("../src/collect.js");
 
 const KEYS = ["HOME", "USERPROFILE", "CLAUDE_CONFIG_DIR", "CODEX_HOME", "WHOBURNEDMORE_CONFIG_DIR",
   "WHOBURNEDMORE_PRICING_OFFLINE", "XDG_CONFIG_HOME", "XDG_DATA_HOME"] as const;
@@ -54,6 +54,16 @@ afterEach(async () => {
 });
 
 describe("collectAll resilience", () => {
+  it("reports every completed stage within the advertised total", async () => {
+    const updates: Array<[number, number]> = [];
+    await collectAll((done, total) => updates.push([done, total]), { offline: true });
+    expect(updates).toHaveLength(COLLECT_STAGES + 1);
+    expect(updates.slice(0, -1)).toEqual(
+      Array.from({ length: COLLECT_STAGES }, (_, i) => [i + 1, COLLECT_STAGES]),
+    );
+    expect(updates.at(-1)).toEqual([COLLECT_STAGES, COLLECT_STAGES]);
+  }, 60_000);
+
   it("still returns other tools' usage when an optional reader throws", async () => {
     const result = await collectAll(undefined, { offline: true });
     expect(result.toolsFound).toContain("claude");
