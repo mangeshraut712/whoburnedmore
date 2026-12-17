@@ -1,0 +1,20 @@
+name: Isolated PR 69 macOS verification
+on:
+  push:
+    branches: [validation/wbm69-macos-20261217]
+permissions:
+  contents: read
+jobs:
+  macos-regression:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - run: npm install --ignore-scripts
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run smoke:package
